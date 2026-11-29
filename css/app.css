@@ -396,3 +396,15 @@ code { font-size: 0.92em; background: var(--surface-2); padding: 1px 5px; border
 .import-status.warning { border-left-color: var(--warning); }
 .import-status.serious { border-left-color: var(--serious); }
 .set-row.auto input { color: var(--accent-ink); font-weight: 700; }
+
+/* Ausdauer-Vorschläge */
+.wo-steps { margin: 10px 0; }
+.wo-step { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 0 8px 10px; border-left: 4px solid var(--line); margin-bottom: 4px; }
+.wo-step.lvl-z1 { border-left-color: var(--muted); }
+.wo-step.lvl-z2 { border-left-color: var(--m-blue); }
+.wo-step.lvl-tempo, .wo-step.lvl-sst, .wo-step.lvl-sub { border-left-color: var(--m-yellow); }
+.wo-step.lvl-thr, .wo-step.lvl-hard { border-left-color: var(--warning); }
+.wo-step.lvl-vo2, .wo-step.lvl-max { border-left-color: var(--serious); }
+.wo-dur { font-weight: 700; font-variant-numeric: tabular-nums; }
+.wo-rep { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; margin: 6px 0; }
+.wo-rep-head { font-weight: 700; color: var(--accent-ink); margin-bottom: 4px; }

@@ -88,6 +88,26 @@ export const REFS = {
     cite: 'Allen H, Coggan A (2010). Training and Racing with a Power Meter (2. Aufl.). Boulder: VeloPress.',
     use: 'Leistungszonen in % der FTP für Rad und Ergometer.',
   },
+  helgerud2007: {
+    cite: 'Helgerud J, Høydal K, Wang E et al. (2007). Aerobic high-intensity intervals improve VO2max more than moderate training. Medicine & Science in Sports & Exercise 39(4), 665–671.',
+    use: 'Ausdauer-Vorschlag 4 × 4 min bei 90–95 % HFmax.',
+  },
+  seiler2013: {
+    cite: 'Seiler S, Jøranson K, Olesen BV, Hetlelid KJ (2013). Adaptations to aerobic interval training: interactive effects of exercise intensity and total work duration. Scandinavian Journal of Medicine & Science in Sports 23(1), 74–83.',
+    use: 'Ausdauer-Vorschlag 4 × 8 min.',
+  },
+  ronnestad2015: {
+    cite: 'Rønnestad BR, Hansen J, Vegge G, Tønnessen E, Slettaløkken G (2015). Short intervals induce superior training adaptations compared with long intervals in cyclists – an effort-matched approach. Scandinavian Journal of Medicine & Science in Sports 25(2), 143–151.',
+    use: 'Ausdauer-Vorschlag 30/15-Kurzintervalle.',
+  },
+  tabata1996: {
+    cite: 'Tabata I, Nishimura K, Kouzaki M et al. (1996). Effects of moderate-intensity endurance and high-intensity intermittent training on anaerobic capacity and VO2max. Medicine & Science in Sports & Exercise 28(10), 1327–1330.',
+    use: 'Ausdauer-Vorschlag Tabata 8 × 20/10 s.',
+  },
+  gibala2006: {
+    cite: 'Gibala MJ, Little JP, van Essen M et al. (2006). Short-term sprint interval versus traditional endurance training: similar initial adaptations in human skeletal muscle and exercise performance. Journal of Physiology 575(3), 901–911.',
+    use: 'Ausdauer-Vorschlag Sprintintervalle 6 × 30 s.',
+  },
   manresa2021: {
     cite: 'Manresa-Rocamora A et al. (2021). Heart rate variability-guided training for enhancing cardiac-vagal modulation, aerobic fitness, and endurance performance: a methodological systematic review with meta-analysis. International Journal of Environmental Research and Public Health 18(19), 10299.',
     use: 'HRV-gesteuertes Training verbessert die HRV; bei Ausdauerleistung kleine, nicht signifikante Vorteile gegenüber festem Plan.',

@@ -6,15 +6,18 @@ import { ymd, fmtDate } from '../core/dates.js';
 import { SPORTS, hrZones, powerZones, distribution, trimpEdwards, paceStr } from '../science/endurance.js';
 import { sessionLoad } from '../science/load.js';
 import { rpePicker } from './kraft.js';
+import { suggestionsCard } from './intervalle.js';
+import { totalMin } from '../data/workouts.js';
 
 let editing = null; // Einheit, die gerade bearbeitet wird
+let prefill = null; // aus einem Trainingsvorschlag vorbelegt
 
 function blank() {
   return { id: uid(), type: 'ausdauer', sport: 'laufen', date: ymd(), durationMin: '', distanceKm: '', avgHr: '', avgPower: '', srpe: null, zoneMin: ['', '', '', '', ''], notes: '' };
 }
 
 function form(ctx) {
-  const s = editing || blank();
+  const s = editing || prefill || blank();
   const sp = () => SPORTS[s.sport] || SPORTS.sonstiges;
   const opt = h('div', { class: 'grid2' });
   const drawOpt = () => opt.replaceChildren(
@@ -39,7 +42,7 @@ function form(ctx) {
       zones,
       field('Notiz', h('textarea', { rows: 2, placeholder: 'z. B. 4 × 4 min VO2max, Sparring …', oninput: (e) => { s.notes = e.target.value; } }, s.notes)),
       h('div', { class: 'row gap' },
-        editing ? h('button', { class: 'btn ghost', onclick: () => { editing = null; ctx.rerender(); } }, 'Abbrechen') : null,
+        editing || prefill ? h('button', { class: 'btn ghost', onclick: () => { editing = null; prefill = null; ctx.rerender(); } }, 'Abbrechen') : null,
         h('button', { class: 'btn primary grow', onclick: () => {
           if (!s.durationMin) { toast('Bitte die Dauer eintragen.'); return; }
           if (!s.srpe) { toast('Bitte die Anstrengung (RPE) wählen.'); return; }
@@ -50,6 +53,7 @@ function form(ctx) {
           });
           toast(editing ? 'Änderung gespeichert.' : 'Einheit gespeichert.');
           editing = null;
+          prefill = null;
           ctx.rerender();
         } }, 'Speichern'))));
 }
@@ -104,7 +108,15 @@ export default {
   id: 'ausdauer', title: 'Ausdauer', icon: ICONS.ausdauer, order: 3, nav: true, optional: true,
   render(root, ctx) {
     const p = ctx.store.profile();
-    root.append(form(ctx));
+    root.append(suggestionsCard(ctx, (w, geraet) => {
+      prefill = { ...blank(), sport: geraet, durationMin: totalMin(w), notes: w.name };
+      ctx.rerender();
+      requestAnimationFrame(() => { const el = document.querySelector('#ausdauer-form'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      toast('Vorgemerkt. Nach dem Training Anstrengung wählen und speichern. Kommt die Einheit auch von der Uhr, erkennt der Garmin-Import die Doppelung.');
+    }));
+    const f = form(ctx);
+    f.id = 'ausdauer-form';
+    root.append(f);
     const hist = p.sessions.filter((s) => s.type === 'ausdauer').slice(-10).reverse();
     root.append(card('Verlauf', hist.length ? hist.map((s) => h('button', { class: 'list-item', onclick: () => detail(ctx, s) },
       h('span', {}, h('strong', {}, SPORTS[s.sport]?.label || s.sport), h('span', { class: 'muted small block' }, fmtDate(s.date))),
