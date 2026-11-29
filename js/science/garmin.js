@@ -131,7 +131,8 @@ export function planImport(profile, data) {
 
     if (old) { result.aktualisiert.push(session); continue; }
     // Mögliche Doppelung: gleiche Sportart am gleichen Tag, Dauer ähnlich (±15 %)
-    const dup = manual.find((m) => m.type === 'ausdauer' && m.sport === sport && m.date === w.datum &&
+    const run = (x) => x === 'laufen' || x === 'assault'; // Assault Runner kommt von der Uhr als Laufen
+    const dup = manual.find((m) => m.type === 'ausdauer' && (m.sport === sport || (run(m.sport) && run(sport))) && m.date === w.datum &&
       Math.abs((num(m.durationMin) || 0) - session.durationMin) <= Math.max(5, session.durationMin * 0.15));
     if (dup) { result.doppelt.push({ session, dup }); continue; }
     result.neu.push(session);

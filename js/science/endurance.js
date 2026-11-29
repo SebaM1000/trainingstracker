@@ -87,6 +87,7 @@ export function trimpEdwards(session) {
 
 export const SPORTS = {
   laufen: { label: 'Laufen', endurance: true, distance: true, pace: true },
+  assault: { label: 'Assault Runner', endurance: true, distance: true, pace: true },
   rad: { label: 'Rad / Rennrad', endurance: true, distance: true, power: true },
   indoorrad: { label: 'Indoor-Rad', endurance: true, distance: true, power: true },
   rudern: { label: 'Rudern', endurance: true, distance: true, power: true },

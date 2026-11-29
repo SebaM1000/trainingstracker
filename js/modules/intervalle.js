@@ -7,7 +7,14 @@ import { assess } from '../science/readiness.js';
 import { REFS } from '../science/references.js';
 import { ymd, addDays } from '../core/dates.js';
 
-const GERAETE = { indoorrad: 'Indoor-Rad', rad: 'Rennrad', laufen: 'Laufen', rudern: 'Rudern', stepper: 'Stepper' };
+const GERAETE = { indoorrad: 'Indoor-Rad', rad: 'Rennrad', laufen: 'Laufen', assault: 'Assault Runner', rudern: 'Rudern', stepper: 'Stepper' };
+
+// Gerätehinweise
+const GERAET_TIPP = {
+  assault: 'Assault Runner: Das Band läuft nur durch dich und reagiert sofort aufs Tempo. Bei gleicher Geschwindigkeit ist es anstrengender als normales Laufen, deshalb nach Puls und RPE steuern, nicht nach km/h. Ideal für Sprints und kurze Intervalle: Du beschleunigst und bremst ohne Knopfdruck. Für lange Zone-2-Einheiten ist es eher zäh.',
+  rudern: 'Rudern: Deine FTP gilt fürs Rad, deshalb hier nach Puls und RPE steuern.',
+  stepper: 'Stepper: nach Puls und RPE steuern.',
+};
 const ZEIT = { kurz: 'bis 45 min', mittel: '45–75 min', lang: 'über 75 min' };
 const ui = { geraet: null, zeit: null, cat: null };
 
@@ -69,6 +76,7 @@ function detailSheet(ctx, w, geraet, onUse) {
     h('p', { class: 'muted small' }, `${totalMin(w)} min gesamt, davon ${fmt(hardMin(w), 1)} min intensiv | ${GERAETE[geraet]}`),
     h('div', { class: 'wo-steps' }, ...stepRows(p, w.steps, geraet)),
     ftpMissing ? h('p', { class: 'muted small' }, 'Trag im Profil deine FTP ein, dann stehen hier auch Wattwerte.') : null,
+    GERAET_TIPP[geraet] ? h('p', { class: 'small' }, GERAET_TIPP[geraet]) : null,
     h('h3', { class: 'card-title' }, 'Warum'), h('p', { class: 'small' }, w.why),
     h('h3', { class: 'card-title' }, 'Tipp'), h('p', { class: 'small' }, w.tip),
     w.refs.length ? h('p', { class: 'muted small' }, 'Quelle: ', w.refs.map((r) => REFS[r]?.cite).filter(Boolean).join(' ')) : null),

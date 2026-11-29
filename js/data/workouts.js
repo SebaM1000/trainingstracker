@@ -59,9 +59,9 @@ export const WORKOUTS = [
 
   // ---------- Sprint / anaerob
   { id: 'tabata', cat: 'sprint', name: 'Tabata 8 × 20/10 s', steps: [warm(10), { rep: 8, items: [[1 / 3, 'max', '20 s maximal'], [1 / 6, 'z1', '10 s Pause']] }, cool(8)],
-    why: 'Im Original verbesserte es VO2max und anaerobe Kapazität. Sehr hart, sehr kurz.', tip: 'Am besten auf Indoor-Rad oder Ruderergometer. Beim Laufen nur bergauf.', refs: ['tabata1996'] },
+    why: 'Im Original verbesserte es VO2max und anaerobe Kapazität. Sehr hart, sehr kurz.', tip: 'Am besten auf Indoor-Rad, Assault Runner oder Ruderergometer. Beim Laufen draußen nur bergauf.', refs: ['tabata1996'] },
   { id: 'sit-6x30', cat: 'sprint', name: 'Sprintintervalle 6 × 30 s', steps: [warm(10), { rep: 6, items: [[0.5, 'max', '30 s maximal'], [4, 'z1', 'ganz locker']] }, cool(5)],
-    why: 'Wenige Minuten Sprintarbeit brachten in der Studie ähnliche Anpassungen wie deutlich längeres Dauertraining.', tip: 'Wirklich maximal, dafür lange Pausen. Nicht vor schweren Beintagen.', refs: ['gibala2006'] },
+    why: 'Wenige Minuten Sprintarbeit brachten in der Studie ähnliche Anpassungen wie deutlich längeres Dauertraining.', tip: 'Wirklich maximal, dafür lange Pausen. Auf dem Assault Runner besonders gut, weil du sofort beschleunigen kannst. Nicht vor schweren Beintagen.', refs: ['gibala2006'] },
 ];
 
 const flat = (steps) => steps.flatMap((s) => (Array.isArray(s) ? [s] : Array.from({ length: s.rep }, () => flat(s.items)).flat()));
