@@ -3,7 +3,7 @@ import * as store from './core/store.js';
 import * as registry from './core/registry.js';
 import { h, toast } from './core/ui.js';
 import { autoImport } from './core/garminRemote.js';
-import { feature } from './core/edition.js';
+import { feature, EDITION } from './core/edition.js';
 
 import heute from './modules/heute.js';
 import kraft from './modules/kraft.js';
@@ -54,6 +54,7 @@ export function render() {
   const root = h('div', { class: `view view-${id}` });
   main.replaceChildren(root);
   mod.render(root, { store, go, rerender: render, profile: p });
+  if (EDITION.credit) root.append(h('p', { class: 'credit' }, EDITION.credit));
   main.scrollTop = 0;
   window.scrollTo(0, 0);
 }

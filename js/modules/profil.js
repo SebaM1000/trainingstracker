@@ -9,7 +9,7 @@ import { fetchRemote, remoteConfigured, fmtStand, autoImport } from '../core/gar
 
 function onboarding(root, ctx) {
   const d = { name: EDITION.defaultName || '', goal: 'hypertrophie' };
-  root.append(h('div', { class: 'hello' }, h('h1', {}, 'Willkommen'),
+  root.append(h('div', { class: 'hello' }, EDITION.brand ? h('div', { class: 'brand' }, EDITION.brand) : null, h('h1', {}, 'Willkommen'),
     h('p', { class: 'muted' }, 'Lege dein Profil an. Jede Person hat eigene Daten und eigene Ziele. Alles bleibt lokal auf diesem Gerät.')),
   card('Neues Profil', h('div', { class: 'form' },
     field('Name', h('input', { type: 'text', placeholder: `z. B. ${EDITION.defaultName || 'Sebastian'}`, value: EDITION.defaultName || '', oninput: (e) => { d.name = e.target.value; } })),

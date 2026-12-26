@@ -15,6 +15,8 @@ const EDITIONS = {
       oura: false,
     },
     defaultName: 'Laura',
+    brand: 'Lauras Trainingsapp',
+    credit: 'von Coach Sebär',
     // Module, die es in dieser Ausgabe gar nicht gibt (auch nicht im Profil zum Einschalten)
     hiddenModules: ['garmin', 'tagesform'],
   },

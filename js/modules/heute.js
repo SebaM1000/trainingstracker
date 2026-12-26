@@ -12,7 +12,7 @@ import { sparkline } from '../core/charts.js';
 import { abendCard } from './abend.js';
 import { ernaehrungCard } from './ernaehrung.js';
 import { autoImport, remoteConfigured, fmtStand } from '../core/garminRemote.js';
-import { moduleHidden } from '../core/edition.js';
+import { moduleHidden, EDITION } from '../core/edition.js';
 
 // Erholungswerte der letzten 14 Tage, kompakt als Zeilen: Name | Wert | Verlauf
 const METRICS = [
@@ -98,6 +98,7 @@ export default {
     const st = acwrStatus(a && a.daysOfData >= 21 ? a.ratio : null);
 
     root.append(h('div', { class: 'hello' },
+      EDITION.brand ? h('div', { class: 'brand' }, EDITION.brand) : null,
       h('div', { class: 'hello-date' }, WEEKDAY.format(now)),
       h('h1', {}, `Hallo ${p.name}`)));
 
