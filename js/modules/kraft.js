@@ -8,8 +8,9 @@ import { suggestNext, historyFor, doneSets, sessionBestE1rm, tonnage, loadOption
 import { sessionLoad } from '../science/load.js';
 import { absorbLoadOnly } from '../science/garmin.js';
 import { assess, adjustSuggestion, LEVELS } from '../science/readiness.js';
+import { feature, moduleHidden } from '../core/edition.js';
 
-const tagesform = (profile) => (profile.settings.modules.tagesform === false ? 'unbekannt' : assess(profile).level);
+const tagesform = (profile) => (moduleHidden('tagesform') || profile.settings.modules.tagesform === false ? 'unbekannt' : assess(profile).level);
 const daySuggestion = (profile, exId) => adjustSuggestion(suggestNext(profile, exId), tagesform(profile));
 const daySets = (n, sug) => Math.max(1, sug.setsDelta === -99 ? Math.ceil(n / 2) : n + (sug.setsDelta || 0));
 
@@ -257,7 +258,7 @@ function finish(ctx) {
   const mins = d.durationMin || Math.max(1, Math.round((Date.now() - new Date(d.startedAt)) / 60000));
   const data = { srpe: d.srpe ?? null, durationMin: mins, date: d.date || ymd(), notes: d.notes || '' };
   sheet('Training abschließen', h('div', { class: 'form' },
-    h('p', { class: 'muted small' }, `${nDone} Sätze erledigt. Die Anstrengung (Session-RPE) kannst du hier eintragen oder wie gewohnt nach dem Training auf der Uhr. Dann wird sie beim nächsten Garmin-Import übernommen, ebenso die genaue Dauer.`),
+    h('p', { class: 'muted small' }, feature('garmin') ? `${nDone} Sätze erledigt. Die Anstrengung (Session-RPE) kannst du hier eintragen oder wie gewohnt nach dem Training auf der Uhr. Dann wird sie beim nächsten Garmin-Import übernommen, ebenso die genaue Dauer.` : `${nDone} Sätze erledigt. Wie anstrengend war das Training insgesamt (Session-RPE)?`),
     rpePicker(data.srpe, (v) => { data.srpe = v; }),
     h('div', { class: 'grid2' },
       field('Dauer (min)', numInput(data.durationMin, (v) => { data.durationMin = v; }, { label: 'Dauer' })),

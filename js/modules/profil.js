@@ -4,14 +4,15 @@ import { ICONS } from '../core/icons.js';
 import { GOALS, PARAM_META, defaultParamsFor } from '../science/goals.js';
 import { hrMax } from '../science/endurance.js';
 import { ymd } from '../core/dates.js';
+import { EDITION, moduleHidden } from '../core/edition.js';
 import { fetchRemote, remoteConfigured, fmtStand, autoImport } from '../core/garminRemote.js';
 
 function onboarding(root, ctx) {
-  const d = { name: '', goal: 'hypertrophie' };
+  const d = { name: EDITION.defaultName || '', goal: 'hypertrophie' };
   root.append(h('div', { class: 'hello' }, h('h1', {}, 'Willkommen'),
     h('p', { class: 'muted' }, 'Lege dein Profil an. Jede Person hat eigene Daten und eigene Ziele. Alles bleibt lokal auf diesem Gerät.')),
   card('Neues Profil', h('div', { class: 'form' },
-    field('Name', h('input', { type: 'text', placeholder: 'z. B. Sebastian', oninput: (e) => { d.name = e.target.value; } })),
+    field('Name', h('input', { type: 'text', placeholder: `z. B. ${EDITION.defaultName || 'Sebastian'}`, value: EDITION.defaultName || '', oninput: (e) => { d.name = e.target.value; } })),
     h('p', { class: 'field-label' }, 'Hauptziel'),
     goalPicker(d.goal, (g) => { d.goal = g; }),
     h('button', { class: 'btn primary full', onclick: () => {
@@ -127,12 +128,12 @@ function render(root, ctx) {
 
   // Module
   const mods = [['kraft', 'Krafttraining'], ['ausdauer', 'Ausdauer & weitere Sportarten'], ['fortschritt', 'Fortschritt & Auswertung'], ['ernaehrung', 'Ernährung (Kalorien und Makros)'], ['abend', 'Abend-Zettel für die Schlafauswertung'], ['garmin', 'Garmin-Import'], ['tagesform', 'Tagesform aus Garmin-Erholungswerten']];
-  root.append(card('Module', h('div', { class: 'stack' }, mods.map(([k, l]) => h('label', { class: 'switch-row' },
+  root.append(card('Module', h('div', { class: 'stack' }, mods.filter(([k]) => !moduleHidden(k)).map(([k, l]) => h('label', { class: 'switch-row' },
     h('span', {}, l),
     h('input', { type: 'checkbox', role: 'switch', checked: p.settings.modules[k] !== false, onchange: (e) => { set((x) => { x.settings.modules[k] = e.target.checked; }); ctx.rerender(); } })))),
     h('p', { class: 'muted small' }, 'Ausgeschaltete Module verschwinden aus der App, deine Daten darin bleiben erhalten. Du kannst sie jederzeit wieder einschalten.')));
 
-  if (p.settings.modules.garmin !== false) root.append(card('Garmin',
+  if (p.settings.modules.garmin !== false && !moduleHidden('garmin')) root.append(card('Garmin',
     h('p', { class: 'muted small' }, 'Ausdauereinheiten aus deiner Garmin-Uhr übernehmen und die Anstrengung nachtragen.'),
     h('button', { class: 'btn ghost full', onclick: () => ctx.go('garmin') }, 'Garmin-Import öffnen'),
     githubBox(ctx)));

@@ -3,6 +3,7 @@ import * as store from './core/store.js';
 import * as registry from './core/registry.js';
 import { h, toast } from './core/ui.js';
 import { autoImport } from './core/garminRemote.js';
+import { feature } from './core/edition.js';
 
 import heute from './modules/heute.js';
 import kraft from './modules/kraft.js';
@@ -44,6 +45,7 @@ export function render() {
   let id = currentRoute();
   if (!p) id = 'profil';
   const mod = registry.get(id);
+  if (!mod) return go('heute');
   if (p && mod.optional && p.settings.modules[id] === false) return go('heute');
   header.textContent = mod.title;
   profileBtn.textContent = p ? p.name.slice(0, 1).toUpperCase() : '?';
@@ -67,6 +69,7 @@ render();
 
 // Garmin-Daten automatisch holen (nur wenn im Profil eingerichtet)
 async function syncGarmin() {
+  if (!feature('garmin')) return;
   const r = await autoImport(store);
   if (r.status === 'importiert') { const y = window.scrollY; render(); window.scrollTo(0, y); toast(r.text); }
 }
@@ -75,5 +78,5 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 // Service Worker für Offline-Betrieb (nur bei echter Installation, z. B. GitHub Pages)
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { scope: new URL('../', import.meta.url).pathname }).catch(() => {});
 }

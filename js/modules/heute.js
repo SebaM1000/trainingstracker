@@ -12,6 +12,7 @@ import { sparkline } from '../core/charts.js';
 import { abendCard } from './abend.js';
 import { ernaehrungCard } from './ernaehrung.js';
 import { autoImport, remoteConfigured, fmtStand } from '../core/garminRemote.js';
+import { moduleHidden } from '../core/edition.js';
 
 // Erholungswerte der letzten 14 Tage, kompakt als Zeilen: Name | Wert | Verlauf
 const METRICS = [
@@ -106,7 +107,7 @@ export default {
     if (m.ausdauer !== false) actions.append(h('button', { class: 'btn ghost', onclick: () => ctx.go('ausdauer') }, 'Einheit eintragen'));
     if (actions.children.length) root.append(actions);
 
-    if (m.tagesform !== false) root.append(tagesformCard(ctx));
+    if (m.tagesform !== false && !moduleHidden('tagesform')) root.append(tagesformCard(ctx));
     if (m.ernaehrung !== false) root.append(ernaehrungCard(ctx));
     if (m.abend !== false) root.append(abendCard(ctx));
 

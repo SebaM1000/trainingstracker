@@ -1,4 +1,5 @@
 // Speicher-Schicht: alle Daten liegen lokal auf dem Gerät (localStorage).
+import { moduleHidden } from './edition.js';
 // Ein einziger Schlüssel, versioniertes Schema, Migrationen für spätere Änderungen.
 
 import { GOALS, defaultParamsFor } from '../science/goals.js';
@@ -23,7 +24,7 @@ export function newProfile(name = 'Ich', goal = 'hypertrophie') {
     goal,
     params: defaultParamsFor(goal),
     settings: {
-      modules: { kraft: true, ausdauer: true, fortschritt: true, garmin: true, tagesform: true, ernaehrung: true },
+      modules: { kraft: true, ausdauer: true, fortschritt: true, garmin: !moduleHidden('garmin'), tagesform: !moduleHidden('tagesform'), ernaehrung: true },
       increments: { compound: 2.5, isolation: 1 },
     },
     customExercises: [],

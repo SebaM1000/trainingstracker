@@ -8,6 +8,7 @@ import { sessionLoad } from '../science/load.js';
 import { rpePicker } from './kraft.js';
 import { suggestionsCard } from './intervalle.js';
 import { totalMin } from '../data/workouts.js';
+import { feature } from '../core/edition.js';
 
 let editing = null; // Einheit, die gerade bearbeitet wird
 let prefill = null; // aus einem Trainingsvorschlag vorbelegt
@@ -27,7 +28,7 @@ function form(ctx) {
     sp().power ? field('Ø Leistung (W)', numInput(s.avgPower, (v) => { s.avgPower = v; }, { label: 'Durchschnittsleistung' })) : '');
   drawOpt();
   const zones = h('details', { class: 'details' },
-    h('summary', {}, 'Zeit in Herzfrequenzzonen (optional, z. B. aus Garmin)'),
+    h('summary', {}, feature('garmin') ? 'Zeit in Herzfrequenzzonen (optional, z. B. aus Garmin)' : 'Zeit in Herzfrequenzzonen (optional, z. B. aus der Uhr)'),
     h('div', { class: 'grid5' }, s.zoneMin.map((v, i) => field(`Z${i + 1}`, numInput(v, (x) => { s.zoneMin[i] = x; }, { label: `Minuten in Zone ${i + 1}` })))),
     h('p', { class: 'field-hint' }, 'Mit Zonenminuten wird die Intensitätsverteilung genau berechnet. Ohne sie nutzt die App den Ø-Puls oder die RPE.'));
 
@@ -112,7 +113,7 @@ export default {
       prefill = { ...blank(), sport: geraet, durationMin: totalMin(w), notes: w.name };
       ctx.rerender();
       requestAnimationFrame(() => { const el = document.querySelector('#ausdauer-form'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-      toast('Vorgemerkt. Nach dem Training Anstrengung wählen und speichern. Kommt die Einheit auch von der Uhr, erkennt der Garmin-Import die Doppelung.');
+      toast(feature('garmin') ? 'Vorgemerkt. Nach dem Training Anstrengung wählen und speichern. Kommt die Einheit auch von der Uhr, erkennt der Garmin-Import die Doppelung.' : 'Vorgemerkt. Nach dem Training Anstrengung wählen und speichern.');
     }));
     const f = form(ctx);
     f.id = 'ausdauer-form';
